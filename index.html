@@ -151,7 +151,7 @@ body{font-size:13px}
   <div class="cb fd"><div class="ct">Wait-for-Rider Trend — Dec 7–Dec 13 (top 5 volatility stores)</div><div class="cs">Stores with the widest wait-time swing this week</div><div class="cw"><canvas id="c3b"></canvas></div></div>
 </div></div></div></div>
 
-<div class="sl " id="sl5"><div class="si"><div class="sh"><div class="st">Store Drilldown — Dec 7–Dec 13</div><div class="ss">Click a store · E2E · P95 · Breach dual-axis + time decomposition</div></div><div class="sb"><div id="storePicker" style="display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;margin-bottom:8px"></div>
+<div class="sl " id="sl5"><div class="si"><div class="sh"><div class="st">Store Drilldown — Dec 7–Dec 13</div><div class="ss">Click a store (or All Stores) · E2E · P90 · P95 · Breach + time decomposition</div></div><div class="sb"><div id="storePicker" style="display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0;margin-bottom:8px"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0">
   <div class="cb fd"><div class="ct" id="ddt1">E2E · P95 · Breach</div><div class="cw"><canvas id="dd1"></canvas></div></div>
   <div class="cb fd"><div class="ct" id="ddt2">Time Decomposition</div><div class="cw"><canvas id="dd2"></canvas></div></div>
@@ -231,7 +231,7 @@ document.addEventListener('keydown',e=>{
 // ============================================================
 // INJECTED DATA — replaced wholesale by Apps Script on every run
 // ============================================================
-const GENERATED_AT_ISO = "2026-12-14T08:49:51.437Z";
+const GENERATED_AT_ISO = "2026-12-14T09:01:48.382Z";
 const SN = ["6th Oct","Dokki - Zamalek","5th Settl","El Banafseg","Hadayek Al Ahram","Haram","Heliopolis","Maadi","Mokattam","Nasr City","Nasr City 2","Golden SQ","Sheikh Zayed","Sheraton","Sherouk","Zahraa Maadi","New Giza","Al Rehab","South Investors","Sheikh Zayed - Beverly Hills","Hadayek Al Kobba","Shobra","Helwan","Garden City","6th October - Dream Land","Obour","Smouha","Zahraa New 6th of October"];
 const SC = ["#0E7C7B","#E24B4A","#378ADD","#F59E0B","#8B5CF6","#F97316","#06B6D4","#84CC16","#EC4899","#6366F1","#14B8A6","#94A3B8","#DC2626","#7C3AED","#0891B2","#D946EF","#65A30D","#0EA5E9","#F43F5E","#22D3EE","#A3E635","#FB923C","#C084FC","#4ADE80","#F472B6","#FACC15","#A855F7","#2DD4BF"];
 const DT = ["Dec 7","Dec 8","Dec 9","Dec 10","Dec 11","Dec 12","Dec 13"];
@@ -251,6 +251,7 @@ const HW = [23,6,24,21,9];
 const HC = ["#DC2626","#06B6D4","#14B8A6","#84CC16","#0891B2"];
 const _NN = [53,47.7,26.8,33.4,30.5,30.7,32.6], _NO = [59,54.8,42.8,43.8,41.8,44.8,47.2], _NH = [3,3.1,3.2,3,3,3.2,3.2], _NW = [3.2,4.6,12.5,11,12.7,10.9,9.7];
 const _BNN = [6.85,10.77,29.8,25.65,28.65,27.87,26.64], _BNC = [1234,1843,3896,3737,4384,4543,4389];
+const _NE = [17.8,19.8,30.4,27.8,30.1,28.5,27], _N90 = [31.6,37.4,59.2,57,60.9,58,53.6], _N95 = [42.1,49.6,74.1,73.7,80,73.5,69.3];
 const _BBR = [[4.37,9.41,34.96,21.69,46.98,35.95,23.9],[6.22,0.76,36.18,31.87,17.71,8.15,29.03],[7.07,13.06,44.04,26.95,14.68,11.95,18.51],[14.79,21.54,40.76,35.17,42.67,29.87,30.65],[0,0,19.78,11.2,15.52,11.55,6.12],[9.43,15.58,4.76,43.45,49.06,51.62,51.56],[0.7,6.46,11.76,51.23,47.83,57.79,59.88],[5.72,15.17,38.29,50.1,48.39,49.6,46.08],[19.86,19.87,47.09,33.72,33.14,42.19,34.81],[3,22.55,56.76,57.04,52.59,51.64,54.46],[0,7.18,39.27,10.52,14.69,5.67,5.6],[28.93,28.34,50,42.88,44.44,50.09,52],[0,0,1.08,1.09,0.2,1.98,12.31],[0,3.93,39.44,35.04,34.48,45.21,55.42],[13.47,22.86,53.1,31.85,34.91,29.18,21.52],[0.35,3.79,21.67,38.91,46.41,50.76,42.47],[4.19,7.4,8.94,10.85,13.59,9.29,13.94],[24,15.37,8.88,16.77,36.24,34.68,21.9],[13.32,18.47,37.63,32.54,31.66,21.38,24.54],[0.15,0.64,9.64,2.37,9.93,7.71,10.02],[0.57,10.56,41.2,47.12,43.02,44.9,28.36],[0,7.6,28.85,37.45,40.18,47.79,49.29],[1.25,1.42,13.96,4.65,9.67,24.43,16.39],[0.26,0,33.33,45.68,37.8,44.63,47.74],[0.53,2.56,16.54,28.44,28.35,33.65,34.27],[10.38,14.44,26.02,5.41,9.66,12.09,4.61],[0,0,4.29,0.23,0,0,1.46],[0,0.24,18.6,2.83,7.92,4.56,3.43]], _BCN = [[44,93,293,203,483,407,244],[30,3,161,131,85,38,144],[70,125,351,200,101,93,166],[126,165,291,223,294,227,247],[0,0,143,96,158,114,60],[60,110,5,229,340,334,330],[4,31,10,125,121,141,97],[42,103,237,261,286,313,323],[138,126,235,205,223,308,228],[28,191,214,308,254,330,397],[0,47,227,65,105,42,36],[276,248,362,268,192,277,325],[0,0,6,6,1,11,72],[0,18,127,137,100,151,220],[87,136,231,165,243,204,139],[2,22,109,207,207,235,234],[25,37,33,41,50,38,58],[156,101,60,105,249,258,152],[89,109,219,178,158,130,160],[1,4,57,15,61,54,65],[4,66,110,245,268,282,173],[0,32,60,97,135,173,174],[5,11,68,28,73,183,130],[1,0,53,74,48,54,74],[2,9,44,91,72,70,98],[44,55,102,20,40,51,21],[0,0,16,1,0,0,6],[0,1,72,13,37,25,16]];
 const KPI = {"orders":16474,"ordersPrev":15390,"e2e":27,"e2ePrev":28.8,"breach":67.4,"breachPrev":68.5,"p95":69,"p95Prev":75,"wait":9.7,"waitPrev":11.6,"mde":17,"cpk":32.1,"critical":["Golden SQ","Heliopolis","Nasr City","Garden City","Shobra","Sheraton","Haram","6th October - Dream Land","Maadi","New Giza","Hadayek Al Kobba","Sheikh Zayed","Zahraa Maadi","South Investors","El Banafseg","5th Settl","6th Oct","Sherouk","Mokattam","Al Rehab","Smouha","Dokki - Zamalek"],"benchmark":{"name":"Helwan","e2e":10.1,"breach":26.7},"bestRecovery":{"name":"Hadayek Al Ahram","delta":-16.466666666666665},"mdeByStore":{"0":2,"1":1,"2":0,"3":2,"4":0,"5":1,"6":0,"7":0,"8":2,"9":0,"10":1,"11":1,"12":0,"13":0,"14":0,"15":1,"16":0,"17":0,"18":0,"19":2,"20":1,"21":0,"22":0,"23":0,"24":2,"25":0,"26":0,"27":1},"cpkByStore":{"0":29.4,"1":26.2,"2":21.2,"3":24.8,"4":4.1,"5":32.8,"6":160.5,"7":75.6,"8":32.1,"9":65.8,"10":3.1,"11":80,"12":17.1,"13":55.4,"14":4.6,"15":32.7,"16":26.4,"17":11.5,"18":15.3,"19":15.4,"20":59,"21":102,"22":3.8,"23":148.4,"24":73.4,"25":2.2,"26":14.6,"27":8.6},"bands":{"cur":{"u15":32.52792617775619,"m1525":29.06750849927149,"o25":38.40456532297232,"total":16472},"curCount":{"u15":5358,"m1525":4788,"o25":6326},"prev":{"u15":31.46707689640977,"m1525":27.478170433124607,"o25":41.054752670465625,"total":46153},"prevAvgCount":{"u15":4841,"m1525":4227.333333333333,"o25":6316}}}; // { orders, ordersPrev, e2e, e2ePrev, breach, breachPrev, p95, p95Prev, wait, waitPrev, mde, cpk, critical:[names], benchmark:{name,e2e,breach}, bestRecovery:{name,delta} }
 // ============================================================
@@ -488,6 +489,26 @@ _reg(4,function(){
 });
 
 let _dd1=null,_dd2=null;
+// "All Stores (Network)" view: network-wide Avg E2E, P90 and P95 (minutes) per day.
+function pickN(el){
+  document.querySelectorAll('.sp').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  if(_dd1){_dd1.destroy();_dd1=null;} if(_dd2){_dd2.destroy();_dd2=null;}
+  document.getElementById('ddt1').textContent='All Stores (Network) — Avg E2E · P90 · P95 (min)';
+  document.getElementById('ddt2').textContent='All Stores (Network) — Daily Values (min)';
+  const ds=[
+    {label:'Avg E2E',data:_NE,color:'#0E7C7B'},
+    {label:'P90',data:_N90,color:'#F59E0B'},
+    {label:'P95',data:_N95,color:'#8B5CF6'}];
+  _dd1=new Chart(document.getElementById('dd1'),{type:'line',data:{labels:DT,datasets:ds.map((s,i)=>({label:s.label,data:s.data,borderColor:s.color,backgroundColor:s.color,borderWidth:2.5,pointRadius:5,tension:.2,fill:false,spanGaps:true,borderDash:i===0?[]:(i===1?[3,3]:[6,3])}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:9},boxWidth:8}},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': '+(c.raw==null?'—':c.raw+' min')}}},
+      scales:{x:{grid:{display:false}},y:{min:0,grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:v=>v+' min',font:{size:9}}}}}});
+  _dd2=new Chart(document.getElementById('dd2'),{type:'bar',data:{labels:DT,datasets:ds.map(s=>({label:s.label,data:s.data,backgroundColor:s.color}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:9},boxWidth:8}},tooltip:{mode:'index',intersect:false,callbacks:{label:c=>c.dataset.label+': '+(c.raw==null?'—':c.raw+' min')}}},
+      scales:{x:{grid:{display:false}},y:{min:0,grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:v=>v+' min',font:{size:9}}}}}});
+}
 function pickS(el,idx){
   document.querySelectorAll('.sp').forEach(p=>p.classList.remove('active'));
   el.classList.add('active');
@@ -512,8 +533,8 @@ function pickS(el,idx){
 }
 _reg(5,function(){
   const picker=document.getElementById('storePicker');
-  picker.innerHTML = SN.map((n,i)=>`<div class="sp${i===0?' active':''}" onclick="pickS(this,${i})">${n}</div>`).join('');
-  pickS(picker.querySelector('.sp'),0);
+  picker.innerHTML = '<div class="sp active" onclick="pickN(this)">🌐 All Stores (Network)</div>' + SN.map((n,i)=>`<div class="sp" onclick="pickS(this,${i})">${n}</div>`).join('');
+  pickN(picker.querySelector('.sp'));
 });
 
 _reg(6,function(){
